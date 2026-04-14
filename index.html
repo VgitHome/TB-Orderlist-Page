@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Touchbeat Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Touchbeat Order System</p>
+        <h1>Prepare switch card, relay card, and plug list from any phone</h1>
+        <p class="hero-copy">Filter by size, select switch type, manage product availability, save order history in browser, and share the full preparation summary on WhatsApp.</p>
+      </div>
+      <div class="hero-badge">
+        <span>Free Hosting</span>
+        <strong>GitHub Pages</strong>
+      </div>
+    </header>
+
+    <div class="tab-strip">
+      <button class="tab-button active" data-tab-target="orderTab">Order</button>
+      <button class="tab-button" data-tab-target="settingsTab">Settings</button>
+    </div>
+
+    <main id="orderTab" class="layout tab-panel active">
+      <section class="card">
+        <h2>Order Information</h2>
+        <div class="form-grid">
+          <label><span>Order No</span><input id="orderNumber" type="text"></label>
+          <label><span>Customer Name</span><input id="customerName" type="text" placeholder="Enter customer name"></label>
+          <label><span>Sales Person</span><input id="salesPerson" type="text" placeholder="Enter sales person name"></label>
+          <label><span>Mobile No</span><input id="mobileNumber" type="text" placeholder="91XXXXXXXXXX"></label>
+          <label><span>Order Date</span><input id="orderDate" type="text"></label>
+        </div>
+        <div class="button-row">
+          <button id="saveOrderBtn" class="primary">Save Order</button>
+          <button id="newOrderBtn">New Order</button>
+          <button id="copySummaryBtn">Copy Summary</button>
+          <button id="whatsAppBtn">Share WhatsApp</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Add Order Line</h2>
+        <div class="form-grid compact-grid">
+          <label><span>Section / Room</span><input id="sectionInput" type="text" placeholder="Kitchen or Bedroom-1"></label>
+          <label><span>Size</span><select id="sizeSelect"></select></label>
+          <label><span>Product Name</span><select id="productSelect"></select></label>
+          <label><span>Switch Type</span><select id="switchTypeSelect"></select></label>
+          <label><span>Quantity</span><input id="quantityInput" type="number" min="1" value="1"></label>
+        </div>
+        <div class="button-row">
+          <button id="addLineBtn" class="primary compact">Add To Order</button>
+        </div>
+        <div id="productDetails" class="info-strip"></div>
+      </section>
+
+      <section class="card stats-card">
+        <h2>Order Totals</h2>
+        <div class="stats-grid">
+          <article><span>Total Product Qty</span><strong id="totalProducts">0</strong></article>
+          <article><span>Switch Card Qty</span><strong id="totalSwitchCards">0</strong></article>
+          <article><span>Relay Card Qty</span><strong id="totalRelayCards">0</strong></article>
+          <article><span>Plug Qty</span><strong id="totalPlugs">0</strong></article>
+        </div>
+      </section>
+
+      <section class="card wide">
+        <div class="section-head">
+          <h2>Current Order</h2>
+          <button id="clearOrderBtn">Clear Order</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Size</th>
+                <th>Product</th>
+                <th>Switch Type</th>
+                <th>Qty</th>
+                <th>Switch Card</th>
+                <th>Relay Card</th>
+                <th>Plug / Unit</th>
+                <th>Total Plug</th>
+                <th>Detail</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orderTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Material Totals</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Item</th><th>Required Qty</th></tr></thead>
+            <tbody id="materialTotalsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Sales Section Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Section</th><th>Product</th><th>Switch Type</th><th>Order Qty</th><th>Plug Qty</th></tr></thead>
+            <tbody id="productBreakdownBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card wide">
+        <div class="section-head">
+          <h2>Order History</h2>
+          <p>Saved inside this browser on this device.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Order No</th><th>Date</th><th>Customer</th><th>Sales Person</th><th>Mobile</th><th>Items</th><th>Action</th></tr></thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card wide">
+        <div class="section-head">
+          <h2>Sales Person List</h2>
+          <button id="copySalesSummaryBtn">Copy Sales List</button>
+        </div>
+        <textarea id="salesSummaryOutput" readonly></textarea>
+      </section>
+
+      <section class="card wide">
+        <div class="section-head">
+          <h2>Production List</h2>
+          <div class="button-row button-row-tight">
+            <button id="copyProductionSummaryBtn">Copy Production List</button>
+            <button id="downloadJsonBtn">Download Data Backup</button>
+          </div>
+        </div>
+        <textarea id="productionSummaryOutput" readonly></textarea>
+      </section>
+    </main>
+
+    <section id="settingsTab" class="layout tab-panel">
+      <section class="card wide">
+        <div class="section-head">
+          <h2>Admin Product Settings</h2>
+          <p>Enable or disable products and control Glass or Acrylic availability.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Enable</th>
+                <th>Product</th>
+                <th>Size</th>
+                <th>Board</th>
+                <th>Panel</th>
+                <th>Plug</th>
+                <th>Switch Card</th>
+                <th>Relay Card</th>
+                <th>Glass</th>
+                <th>Acrylic</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="settingsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card wide">
+        <h2>Add New Product</h2>
+        <div class="form-grid">
+          <label><span>Product Name</span><input id="newProductName" type="text" placeholder="Example: 4S1P"></label>
+          <label><span>Size</span><input id="newProductSize" type="text" placeholder="Example: 4M"></label>
+          <label><span>Board Size</span><input id="newBoardSize" type="text" placeholder="Example: 4M"></label>
+          <label><span>Panel Size</span><input id="newPanelSize" type="text" placeholder="Example: 8M"></label>
+          <label><span>Plug Qty</span><input id="newPlugQty" type="number" min="0" value="0"></label>
+          <label><span>Switch Card</span><input id="newSwitchCard" type="text" placeholder="Example: 4M"></label>
+          <label><span>Relay Card</span><input id="newRelayCard" type="text" placeholder="Example: 4M1F"></label>
+          <label><span>Detail</span><input id="newDetail" type="text" placeholder="Example: 4 SWITCH 1 PLUG"></label>
+        </div>
+        <div class="checkbox-row">
+          <label class="checkbox-item"><input id="newTypeGlass" type="checkbox" checked><span>Glass Available</span></label>
+          <label class="checkbox-item"><input id="newTypeAcrylic" type="checkbox" checked><span>Acrylic Available</span></label>
+        </div>
+        <div class="button-row">
+          <button id="addProductBtn" class="primary">Add Product</button>
+          <button id="resetProductsBtn">Reset Default Products</button>
+        </div>
+      </section>
+
+      <section class="card wide">
+        <h2>Product Master</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Size</th><th>Board Size</th><th>Panel Size</th><th>Plug</th><th>Switch Card</th><th>Relay Card</th><th>Types</th><th>Status</th><th>Detail</th></tr></thead>
+            <tbody id="productMasterBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
